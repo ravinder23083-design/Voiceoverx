@@ -1,0 +1,20 @@
+# Render Blueprint – https://render.com/docs/blueprint-spec
+# A persistent disk requires a paid instance type; without one, accounts and audio are lost on every deploy.
+services:
+  - type: web
+    name: voiceverse-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: voiceverse-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: FORCE_HTTPS, value: "true" }
+      - { key: TRUST_PROXY, value: "true" }
+      - { key: DATA_DIR, value: /data }
+      - { key: ELEVENLABS_API_KEY, sync: false }
+      - { key: APP_URL, sync: false }
+      - { key: CONTACT_EMAIL, sync: false }

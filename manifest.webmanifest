@@ -1,0 +1,10 @@
+{
+  "name": "VOICEVERSE AI",
+  "short_name": "VoiceVerse",
+  "description": "Every Word Deserves a Voice.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090611",
+  "theme_color": "#090611",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
